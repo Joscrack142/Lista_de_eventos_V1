@@ -1,5 +1,5 @@
 <?php
-require 'conexion.ejemplo.php';
+require 'conexion.php';
 
 // Traer todos los eventos
 $sql = "SELECT * FROM eventos ORDER BY fecha ASC, hora ASC";
@@ -26,7 +26,7 @@ $mysqli->close();
       <a href="index.php" class="logo">Agenda<span>Web</span></a>
       <nav class="nav">
         <a href="index.php" class="nav__link is-active">Mis eventos</a>
-        <a href="registro.php" class="nav__link">Nuevo evento</a>
+        <a href="registrar.php" class="nav__link">Nuevo evento</a>
       </nav>
     </div>
   </header>
@@ -46,13 +46,13 @@ $mysqli->close();
           <?= $total ?> evento<?= $total !== 1 ? 's' : '' ?> registrado<?= $total !== 1 ? 's' : '' ?>
         </p>
       </div>
-      <a href="registro.php" class="btn btn-primary">+ Nuevo evento</a>
+      <a href="registrar.php" class="btn btn-primary">+ Nuevo evento</a>
     </div>
 
     <?php if ($total === 0): ?>
       <div class="empty-state">
         <p>Aún no tienes eventos registrados.</p>
-        <a href="registro.php" class="btn btn-primary">Registrar el primero</a>
+        <a href="registrar.php" class="btn btn-primary">Registrar el primero</a>
       </div>
     <?php else: ?>
       <section class="card-list">
